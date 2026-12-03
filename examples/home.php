@@ -1,5 +1,5 @@
 <?php
 extendTheme('layout.app');
-section('message', 'hello world !');
+section('message', 'welcome      !');
 ?>
 

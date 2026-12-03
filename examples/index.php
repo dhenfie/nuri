@@ -6,7 +6,7 @@
 
  use Dhenfie\Nuri\Nuri;
 
- require '../vendor/autoload.php';
+ require __DIR__.'/../vendor/autoload.php';
 
 
  // buat object theme dari class Nuri
