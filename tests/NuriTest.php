@@ -26,6 +26,9 @@ class NuriTest extends TestCase
         self::assertSame(Nuri::getInstance(), $nuri);
     }
 
+    /**
+     * @throws Exception
+     */
     public function testExtend(){
         $this->nuri->extend('master.app');
         self::assertEquals('master.app', $this->nuri->getMaster());

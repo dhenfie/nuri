@@ -13,13 +13,13 @@ class Section
         $this->section[$name] = $values;
     }
 
-    public function start(string $name)
+    public function start(string $name): void
     {
         $this->currentSection = $name;
         ob_start();
     }
 
-    public function end()
+    public function end(): void
     {
         $contents                             = $this->getContents();
         $this->section[$this->currentSection] = $contents;
@@ -36,7 +36,6 @@ class Section
 
     public function getSection(string $name): string
     {
-        $contents = isset($this->section[$name]) ? $this->section[$name] : '';
-        return $contents;
+        return $this->section[$name] ?? '';
     }
 }

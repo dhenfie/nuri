@@ -15,7 +15,7 @@ class FileHandler
         if ($this->checkPath($viewPath)) {
             $this->viewPath = realpath($viewPath);
         } else {
-            throw new Exception(sprintf('Invalid viewPath !'));
+            throw new Exception('Invalid viewPath !');
         }
     }
 
@@ -30,8 +30,7 @@ class FileHandler
 
     private function formatPath(string $filepath): string
     {
-        $validPath = str_replace('.', DIRECTORY_SEPARATOR, $filepath);
-        return $validPath;
+        return str_replace('.', DIRECTORY_SEPARATOR, $filepath);
     }
 
     public function fileExist(string $path): bool
@@ -43,6 +42,9 @@ class FileHandler
         return false;
     }
 
+    /**
+     * @throws Exception
+     */
     public function include(string $filename, array $data = null): void
     {
         $fullpath = $this->viewPath . DIRECTORY_SEPARATOR . $this->formatPath($filename) . $this->fileExt;
